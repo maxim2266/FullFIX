@@ -233,18 +233,15 @@ typedef enum
 fix_error get_fix_tag_as_fix_version(const fix_group* const group, unsigned tag, fix_version* const result);
 
 // generic get_fix_tag()
-// supported from gcc 4.9 only :(
-#if __GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 9)
 #define get_fix_tag(g, t, p)	_Generic((p),	\
 	fix_string*		: get_fix_tag_as_string,	\
 	long*			: get_fix_tag_as_long,		\
 	double*			: get_fix_tag_as_double,	\
 	bool*			: get_fix_tag_as_boolean,	\
 	char*			: get_fix_tag_as_char,	\
-	fix_group**		: get_fix_tag_as_group		\
+	fix_group**		: get_fix_tag_as_group,		\
 	fix_version*	: get_fix_tag_as_fix_version	\
-	)((g), (t), (p))
-#endif
+)((g), (t), (p))
 
 // utilities -------------------------------------------------------------------------------------
 // utc_timestamp to struct timeval converter

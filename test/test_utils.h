@@ -60,8 +60,8 @@ void print_times(const char* test_name, size_t num_messages,
 void report_error_details(const fix_error_details* const details, const char* file_name, int line_no);
 
 // generic tag retriever
-#define GET_TAG(g, t, v, f)	\
-	if((f)((g), (t), &(v)) != FE_OK)	\
+#define GET_TAG(g, t, v)	\
+	if(get_fix_tag((g), (t), &(v)) != FE_OK)	\
 		return (report_error_details(get_fix_group_error_details(g), __FILE__, __LINE__), false)
 
 // parser result validator

@@ -147,7 +147,7 @@ bool valid_string(fix_group* const group, unsigned tag, const fix_string expecte
 {
 	fix_string value = { NULL, NULL };
 
-	GET_TAG(group, tag, value, get_fix_tag_as_string);
+	GET_TAG(group, tag, value);
 
 	ENSURE(fix_strings_equal(value, expected),
 		   "Tag %u - value mismatch: expected \"%.*s\", got \"%.*s\"",
@@ -160,7 +160,7 @@ bool valid_long(fix_group* group, unsigned tag, const long expected)
 {
 	long value = 0;
 
-	GET_TAG(group, tag, value, get_fix_tag_as_long);
+	GET_TAG(group, tag, value);
 	ENSURE(value == expected, "Tag %u - value mismatch: expected %ld, got %ld", tag, expected, value);
 	return true;
 }
@@ -169,7 +169,7 @@ bool valid_double(fix_group* group, unsigned tag, const double expected)
 {
 	double value = 0;
 
-	GET_TAG(group, tag, value, get_fix_tag_as_double);
+	GET_TAG(group, tag, value);
 	ENSURE(fabs((value - expected) / expected) < 1.e-6,
 		   "Tag %u - value mismatch: expected %f, got %f", tag, expected, value);
 
@@ -180,7 +180,7 @@ bool valid_char(fix_group* group, unsigned tag, const char expected)
 {
 	char value = 0;
 
-	GET_TAG(group, tag, value, get_fix_tag_as_char);
+	GET_TAG(group, tag, value);
 	ENSURE(value == expected, "Tag %u - value mismatch: expected '%c', got '%c'", tag, expected, value);
 	return true;
 }
@@ -189,16 +189,21 @@ bool valid_boolean(fix_group* group, unsigned tag, const bool expected)
 {
 	bool value = false;
 
-	GET_TAG(group, tag, value, get_fix_tag_as_boolean);
+	GET_TAG(group, tag, value);
 	ENSURE(value == expected, "Tag %u - value mismatch: expected %d, got %d", tag, (int)expected, (int)value);
 	return true;
 }
 
 bool valid_timestamp(fix_group* group, unsigned tag, const utc_timestamp* expected)
 {
-	utc_timestamp value = { 0, 0, 0, 0, 0, 0, 0 };
+	utc_timestamp value = { 0 };
 
-	GET_TAG(group, tag, value, get_fix_tag_as_utc_timestamp);
+	if(get_fix_tag_as_utc_timestamp(group, tag, &value) != FE_OK)
+	{
+		report_error_details(get_fix_group_error_details(group), __FILE__, __LINE__);
+		return false;
+	}
+
 	ENSURE(equal_utc_timestamps(&value, expected), "Tag %u - value mismatch: timestamps", tag);
 	return true;
 }
@@ -434,7 +439,7 @@ bool valid_message_with_groups(fix_group* const group)
 		return false;
 
 	fix_group* g = NULL;
-	fix_error err = get_fix_tag_as_group(group, 268, &g);
+	fix_error err = get_fix_tag(group, 268, &g);
 
 	ENSURE(err == FE_OK, "Error %d while getting group pointer from tag 268", (int)err);
 	ENSURE(g, "Null child group pointer");
