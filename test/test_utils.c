@@ -30,7 +30,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "test_utils.h"
 #include <malloc.h>
-#include <error.h>
+#include <err.h>
 #include <stdlib.h>
 #include <errno.h>
 #include <string.h>
@@ -42,7 +42,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 void* check_ptr(void* p)
 {
 	if(!p)
-		error(EXIT_FAILURE, ENOMEM, "NULL pointer");
+		err(EXIT_FAILURE, "NULL pointer");
 
 	return p;
 }

@@ -34,12 +34,12 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
-#include <error.h>
+#include <err.h>
 #include <errno.h>
 #include <math.h>
 
 // error handling
-#define FAIL()	error_at_line(EXIT_FAILURE, errno, __FILE__, __LINE__, "%s() failed", __func__)
+#define FAIL() err(EXIT_FAILURE, "%s:%d - function `%s` failed", __FILE__, __LINE__, __func__);
 
 #define ASSURE(cond)	if(!(cond)) FAIL()
 
@@ -288,7 +288,7 @@ char* make_message_body(const fix_message_data* const data, unsigned* psize)
 			new_order_single_to_string(builder, &data->order);
 			break;
 		default:
-			error(EXIT_FAILURE, 0, "Unknown message type '%c'", data->hdr.MsgType);
+			errx(EXIT_FAILURE, "Unknown message type '%c'", data->hdr.MsgType);
 	}
 
 	ASSURE(fclose(builder) == 0);
