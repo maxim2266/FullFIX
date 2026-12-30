@@ -4,12 +4,11 @@
 
 ###### Licence: BSD 3-clause
 
-###### Status: Beta release
 
 FullFIX is a library for parsing Financial Information eXchange (FIX) messages.
 The main goal of the project is to produce the fastest software solution for FIX protocol.
 The library is written entirely in C for better portability.
-The parser depends on `libc` only and it does not impose any I/O or threading model.
+The parser depends on `libc` (or `musl`) only, and it does not impose any I/O or threading model.
 Unlike some other well known solutions, in this parser the FIX specification
 gets converted to efficient C code at compile time to achieve the best performance.
 
@@ -32,4 +31,4 @@ NewOrderSingle('D')               | Compiled full spec. for FIX.4.4          | Y
 MarketDataIncrementalRefresh('X') | Hand-coded spec. for this message only   | Yes        | 0.487 µs/msg
 MarketDataIncrementalRefresh('X') | Compiled full spec. for FIX.4.4          | Yes        | 0.611 µs/msg
 
-For more details see `doc/` directory of the project.
+For more details see [documentaion](/doc/doc.md) and [FAQ](/doc/faq.md).

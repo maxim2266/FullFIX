@@ -15,20 +15,18 @@ the FIX message builder / composer is an open question.
 
 **Q.**: _What are the supported compilers / platforms?_
 
-**A.**: The library has been tested on Linux only. The compiler used was `gcc`.
-It would certainly be interesting to try `clang`, and this is in the plans.
-Linux will probably remain the only target platform,
-at least until Microsoft provides a C11 compiler for Windows. :)
+**A.**: The library has been tested on Linux only. The compilers used are `gcc` and `clang`.
+The code can be linked to either `libc` or `musl`.
 
 **Q.**: _How about support for FIX protocol version 5.0?_
 
 **A.**: For some reason, in the version 5.0 they introduced two layers to the
-protocol: session layer and application layer. In my opinion, the declared benefits of the
-split are by far outweighed by the complications of the implementation. Supporting
+protocol: session layer and application layer. In my opinion, the declared benefits of this
+addition are by far outweighed by the complexity of the implementation. Supporting
 the two layers will require one more pass over the input data and one more layer of the
 specification, which will certainly hurt the performance. That does not mean
-the support cannot be added to this library, it all depends on if there is a substantial
-amount of interest in such a support.
+the support cannot be added at all, but it remains to be seen if there is a substantial
+interest in this functionality.
 
 **Q.**: _What is the difference between this parser and [FFP](https://github.com/maxim2266/FFP)?_
 
